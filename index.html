@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BAYLINE - Service Kursi Sofa Profesional</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial;background:#f7f5f0;color:#222;line-height:1.6}
+.header{background:#0f2a3d;color:#fff;padding:15px 15px;text-align:center;position:sticky;top:0;z-index:100;display:flex;align-items:center;justify-content:space-between}
+.header .logo{flex:1;text-align:center}
+.header b{color:#e8b44a;font-size:22px;letter-spacing:2px}
+.menu-btn{background:#e8b44a;color:#111;border:none;font-size:22px;padding:8px 12px;border-radius:8px;cursor:pointer;font-weight:bold}
+.call-btn{background:#25D366;color:#fff;text-decoration:none;padding:8px 12px;border-radius:8px;font-weight:bold;font-size:13px}
+.sidebar{position:fixed;top:0;left:-280px;width:280px;height:100%;background:#0f2a3d;color:#fff;z-index:200;transition:0.3s;padding:20px;overflow-y:auto}
+.sidebar.open{left:0}
+.sidebar .close{float:right;background:none;border:none;color:#fff;font-size:24px;cursor:pointer}
+.sidebar h3{color:#e8b44a;margin-top:40px}
+.sidebar a{display:block;color:#fff;text-decoration:none;padding:12px 10px;border-bottom:1px solid #ffffff22;border-radius:8px;margin:4px 0}
+.sidebar a:hover{background:#e8b44a;color:#111}
+.sidebar .wa-side{background:#25D366;text-align:center;font-weight:bold;margin-top:15px}
+.overlay{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.5);display:none;z-index:150}
+.overlay.show{display:block}
+.hero{background:#0f2a3d;color:#fff;padding:40px 20px;text-align:center}
+.hero h1{font-size:38px;margin:10px 0;line-height:1.1}
+.hero h1 span{color:#e8b44a}
+.badge{background:#e8b44a;color:#111;padding:6px 12px;border-radius:20px;font-weight:bold;font-size:12px}
+.btn{display:inline-block;padding:13px 20px;border-radius:8px;font-weight:bold;margin:6px;text-decoration:none}
+.wa{background:#25D366;color:#fff}
+.gold{background:#e8b44a;color:#111}
+.wrap{padding:25px 15px;max-width:900px;margin:auto}
+h2{text-align:center}
+h2 span{color:#b48a43}
+.box{background:#fff;padding:20px;border-radius:12px;margin-bottom:15px}
+.tengah{text-align:center}
+.harga{font-size:18px;font-weight:bold;color:#0f2a3d}
+.harga-kecil{font-size:13px;color:#666}
+.jenis{background:#f7f5f0;padding:12px;border-radius:10px;margin:8px 0;display:flex;justify-content:space-between;align-items:center}
+.footer{background:#0f2a3d;color:#ccc;text-align:center;padding:20px}
+.wa-float{position:fixed;bottom:20px;right:20px;background:#25D366;color:#fff;padding:14px 18px;border-radius:50px;font-weight:bold;text-decoration:none;z-index:90}
+.galeri-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:500px){.galeri-grid{grid-template-columns:1fr}}
+.galeri-item{background:#fff;padding:12px;border-radius:12px}
+.galeri-item img{width:100%;border-radius:10px;aspect-ratio:1/1;object-fit:cover;cursor:pointer}
+/* POPUP FOTO GEDE */
+.popup{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.9);display:none;z-index:300;justify-content:center;align-items:center;flex-direction:column;padding:20px}
+.popup.show{display:flex}
+.popup img{max-width:90%;max-height:65%;border-radius:12px}
+.popup p{color:#fff;text-align:center}
+.popup .btn{margin:5px}
+</style>
+</head>
+<body>
+
+<div class="header">
+<button class="menu-btn" onclick="bukaMenu()">☰</button>
+<div class="logo"><b>BAYLINE</b><br><span style="font-size:11px;letter-spacing:1px">SERVICE KURSI SOFA</span></div>
+<a class="call-btn" href="https://wa.me/62895410995212?text=Halo%20BAYLINE">💬 WA</a>
+</div>
+
+<div class="overlay" id="overlay" onclick="tutupMenu()"></div>
+<div class="sidebar" id="sidebar">
+<button class="close" onclick="tutupMenu()">✕</button>
+<h3>☰ MENU BAYLINE</h3>
+<p style="font-size:13px;color:#ccc">Service Kursi Sofa Profesional<br>Garansi 30 Hari • Teknisi Ke Rumah</p>
+<a href="#beranda" onclick="tutupMenu()">🏠 Beranda</a>
+<a href="#layanan" onclick="tutupMenu()">🛋️ Layanan Kami</a>
+<a href="#galeri" onclick="tutupMenu()">📸 31 Hasil Pengerjaan</a>
+<a href="#harga" onclick="tutupMenu()">💰 Harga Sesuai Jenis Sofa</a>
+<a href="#kontak" onclick="tutupMenu()">📍 Kontak & Alamat</a>
+<a class="wa-side" href="https://wa.me/62895410995212?text=Halo%20BAYLINE%2C%20saya%20mau%20service%20sofa">💬 CHAT WHATSAPP</a>
+</div>
+
+<div class="hero" id="beranda">
+<span class="badge">⭐ GARANSI 30 HARI • TEKNISI DATANG KE RUMAH</span>
+<h1>BAYLINE<br><span>SERVICE SOFA</span></h1>
+<p><b>Sofa Kotor, Kempes, Sobek, Bau? Jangan Beli Baru!</b><br>Cuci - Reparasi - Ganti Kulit - Ganti Busa - Ganti Kain<br>Harga Tergantung Jenis Kursi Sofa Yang Mau Di Service</p>
+<a class="btn wa" href="https://wa.me/62895410995212?text=Halo%20BAYLINE%2C%20saya%20mau%20tanya%20harga%20service%20sofa%20saya">💬 CHAT WHATSAPP SEKARANG</a>
+<a class="btn gold" href="#galeri">📸 LIHAT 31 HASIL KAMI</a>
+<p>📍 Melayani Jabodetabek & Serang - Banten<br>WA 0895410995212</p>
+</div>
+
+<div class="wrap">
+<h2>Profil <span>BAYLINE</span></h2>
+<div class="box">
+<p><b>BAYLINE</b> adalah jasa service kursi sofa profesional. Cuci sofa, reparasi rangka, ganti busa, ganti kain / kulit, ganti per.</p>
+<p>Teknisi datang ke rumah kamu. Pengerjaan di tempat, hasil langsung kelihatan.</p>
+<a class="btn wa" href="https://wa.me/62895410995212?text=Halo%20BAYLINE">💬 CHAT WHATSAPP</a>
+</div>
+
+<h2 id="layanan">Layanan <span>BAYLINE</span></h2>
+<div class="box"><h3>🧼 1. CUCI SOFA</h3><p>Cuci sofa kain, kulit, springbed, karpet, kursi kantor, jok mobil.</p><a class="btn wa" href="https://wa.me/62895410995212?text=Saya%20mau%20Cuci%20Sofa">💬 WhatsApp - Cek Harga Cuci Sofa</a></div>
+<div class="box"><h3>🛠️ 2. REPARASI / SERVICE SOFA</h3><p>Perbaiki rangka goyang, per patah, kaki sofa patah, sandaran miring.</p><a class="btn wa" href="https://wa.me/62895410995212?text=Saya%20mau%20Reparasi%20Sofa">💬 WhatsApp - Cek Harga Reparasi</a></div>
+<div class="box"><h3>🛋️ 3. GANTI BUSA / GANTI PER</h3><p>Sofa kempes jadi empuk lagi. Busa density tinggi, awet 5+ tahun.</p><a class="btn wa" href="https://wa.me/62895410995212?text=Saya%20mau%20Ganti%20Busa%20Sofa">💬 WhatsApp - Cek Harga Ganti Busa</a></div>
+<div class="box"><h3>✨ 4. GANTI KAIN / GANTI KULIT</h3><p>Ganti total kain / kulit sofa. Pilih 100+ warna & motif.</p><a class="btn wa" href="https://wa.me/62895410995212?text=Saya%20mau%20Ganti%20Kain%20Sofa">💬 WhatsApp - Cek Harga Ganti Kain</a></div>
+
+<h2 id="galeri">31 Hasil Pengerjaan <span>BAYLINE</span></h2>
+<p class="tengah"><b>Cara pakai:</b> Klik foto-nya buat lihat gede. Klik tombol WhatsApp di bawah foto, foto-nya langsung ke kirim link-nya ke WA.<br>Contoh: Klik No. 6, di WA kamu langsung ada tulisan + link foto No. 6.</p>
+
+<!-- GALERI OTOMATIS 1-31, JANGAN DIHAPUS -->
+<div class="galeri-grid" id="galeri-box"></div>
+
+<div class="box tengah" style="margin-top:15px">
+<p><b>Udah lihat semua 31 hasil?</b></p>
+<a class="btn wa" href="https://wa.me/62895410995212?text=Halo%20BAYLINE%2C%20saya%20sudah%20lihat%2031%20hasil%20pengerjaan">💬 CHAT WHATSAPP SEKARANG</a>
+</div>
+
+<h2 id="harga">Harga <span>Tergantung Jenis Kursi Sofa</span></h2>
+<p class="tengah">Harga menyesuaikan <b>jenis, ukuran, bahan, dan kondisi sofa</b> kamu. Kirim foto sofa kamu ke WA untuk dapat harga pasti, GRATIS!</p>
+<div class="box">
+<h3>🧼 CUCI SOFA - Harga Sesuai Jenis Sofa</h3>
+<div class="jenis"><b>🪑 Sofa 1 Seater</b><span class="harga">Cek Harga →</span></div>
+<div class="jenis"><b>🛋️ Sofa 2 Seater</b><span class="harga">Cek Harga →</span></div>
+<div class="jenis"><b>🛋️ Sofa 3 Seater</b><span class="harga">Cek Harga →</span></div>
+<div class="jenis"><b>↩️ Sofa L / Sudut</b><span class="harga">Cek Harga →</span></div>
+<div class="jenis"><b>🛏️ Springbed</b><span class="harga">Cek Harga →</span></div>
+<div class="jenis"><b>🪑 Kursi Kantor</b><span class="harga">Cek Harga →</span></div>
+<div class="jenis"><b>🚗 Jok Mobil</b><span class="harga">Cek Harga →</span></div>
+<a class="btn wa" href="https://wa.me/62895410995212?text=Halo%20BAYLINE%2C%20saya%20mau%20tanya%20harga%20Cuci%20Sofa">💬 WhatsApp - Tanya Harga Cuci Sofa</a>
+</div>
+<div class="box">
+<h3>🛠️ REPARASI & GANTI BUSA</h3>
+<div class="jenis"><b>Sofa Kempes / Ganti Busa</b><span class="harga">Cek Harga →</span></div>
+<div class="jenis"><b>Rangka Goyang / Patah</b><span class="harga">Cek Harga →</span></div>
+<div class="jenis"><b>Per / Pegas Patah</b><span class="harga">Cek Harga →</span></div>
+<a class="btn wa" href="https://wa.me/62895410995212?text=Halo%20BAYLINE%2C%20saya%20mau%20tanya%20harga%20Reparasi">💬 WhatsApp - Tanya Harga Reparasi</a>
+</div>
+<div class="box">
+<h3>✨ GANTI KAIN / KULIT</h3>
+<div class="jenis"><b>Sofa 1 Seater - Ganti Kain</b><span class="harga">Cek Harga →</span></div>
+<div class="jenis"><b>Sofa 2 Seater - Ganti Kain</b><span class="harga">Cek Harga →</span></div>
+<div class="jenis"><b>Sofa 3 Seater - Ganti Kain</b><span class="harga">Cek Harga →</span></div>
+<div class="jenis"><b>Sofa L - Ganti Kain</b><span class="harga">Cek Harga →</span></div>
+<div class="jenis"><b>Sofa Kulit / Oscar</b><span class="harga">Cek Harga →</span></div>
+<a class="btn wa" href="https://wa.me/62895410995212?text=Halo%20BAYLINE%2C%20saya%20mau%20tanya%20harga%20Ganti%20Kain">💬 WhatsApp - Tanya Harga Ganti Kain</a>
+</div>
+
+<div class="box tengah" style="background:#0f2a3d;color:#fff">
+<h3 style="color:#e8b44a">Kenapa Harga Tergantung Jenis Sofa?</h3>
+<p style="text-align:left">Karena setiap sofa beda:<br><b>1. Jenisnya</b> - 1 seater, 2 seater, 3 seater, L, bed, recliner<br><b>2. Bahannya</b> - kain, kulit, oscar, beludru<br><b>3. Ukurannya</b> - kecil, besar, custom<br><b>4. Kondisinya</b> - kotor ringan, berat, sobek, kempes</p>
+<a class="btn wa" href="https://wa.me/62895410995212?text=Halo%20BAYLINE%2C%20saya%20mau%20kirim%20foto%20sofa%20saya">📸 WhatsApp - Kirim Foto Sofa</a>
+</div>
+
+<h2 id="kontak">Hubungi <span>BAYLINE</span></h2>
+<div class="box tengah">
+<p><b>BAYLINE - Service Kursi Sofa</b><br>Melayani Jabodetabek & Serang - Banten<br>WA 0895410995212</p>
+<a class="btn wa" href="https://wa.me/62895410995212?text=Halo%20BAYLINE">💬 CHAT WHATSAPP SEKARANG</a>
+</div>
+</div>
+
+<div class="footer"><b>BAYLINE</b><br>Service Kursi Sofa Profesional<br>© 2026 BAYLINE</div>
+<a class="wa-float" href="https://wa.me/62895410995212?text=Halo%20BAYLINE">💬 Chat WA</a>
+
+<!-- POPUP FOTO GEDE -->
+<div class="popup" id="popup">
+<img id="popup-img" src="">
+<p id="popup-text"></p>
+<a class="btn wa" id="popup-wa" href="#" target="_blank">💬 WhatsApp - Pesan Model Foto Ini (Foto Langsung Terkirim Link-nya)</a>
+<button class="btn gold" onclick="tutupPopup()">✕ Tutup</button>
+</div>
+
+<script>
+function bukaMenu(){ document.getElementById('sidebar').classList.add('open'); document.getElementById('overlay').classList.add('show'); }
+function tutupMenu(){ document.getElementById('sidebar').classList.remove('open'); document.getElementById('overlay').classList.remove('show'); }
+
+// GANTI NAMA REPO INI KALAU REPO BAYLINE KAMU BEDA
+// Repo kamu sekarang: khoirulaxam00-ctrl / bayline
+// Kalau repo-nya beda, ganti tulisan 'bayline' di bawah ini
+var NAMA_REPO = 'bayline';
+var USER_GITHUB = 'khoirulaxam00-ctrl';
+var BASE_URL = 'https://' + USER_GITHUB + '.github.io/' + NAMA_REPO + '/';
+
+var contohFoto = [
+'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=600&q=80',
+'https://images.unsplash.com/photo-1493663284031-b7e3aefcae8e?w=600&q=80',
+'https://images.unsplash.com/photo-1540574163026-643ea20ade25?w=600&q=80',
+'https://images.unsplash.com/photo-1567016432779-094069958ea5?w=600&q=80',
+'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=600&q=80',
+'https://images.unsplash.com/photo-1550581190-9c1c48d21d6c?w=600&q=80',
+'https://images.unsplash.com/photo-1592078615290-033ee584e267?w=600&q=80',
+'https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=600&q=80',
+'https://images.unsplash.com/photo-1616594039964-ae9021a400a0?w=600&q=80',
+'https://images.unsplash.com/photo-1617104862995-2b7a32f7ab1c?w=600&q=80',
+'https://images.unsplash.com/photo-1583847268964-b28dc8f51f92?w=600&q=80'
+];
+
+var box = document.getElementById('galeri-box');
+for(var i=1; i<=31; i++){
+  (function(no){
+    var fotoAsli = './foto' + no + '.jpg';
+    var linkFotoAsli = BASE_URL + 'foto' + no + '.jpg';
+    var fotoContoh = contohFoto[(no-1) % contohFoto.length];
+
+    var div = document.createElement('div');
+    div.className = 'galeri-item';
+
+    var img = document.createElement('img');
+    img.src = fotoAsli;
+    img.alt = 'Hasil ' + no + ' BAYLINE';
+    // Kalau foto asli belum di-upload, pakai foto contoh dulu, tapi link WA tetap pakai link foto asli
+    img.onerror = function(){ this.onerror=null; this.src = fotoContoh; };
+    img.onclick = function(){ bukaPopup(no, fotoAsli, fotoContoh, linkFotoAsli); };
+
+    var p = document.createElement('p');
+    p.innerHTML = '<b>Hasil ' + no + ' - BAYLINE</b><br><span class="harga-kecil">Klik foto untuk lihat gede • Cuci / Reparasi / Ganti Kain</span>';
+
+    // INI KUNCINYA: Pesan WA-nya langsung bawa LINK FOTO-nya
+    var pesan = 'Halo BAYLINE, saya mau service sofa seperti Hasil No. ' + no + '. Fotonya di sini ya: ' + linkFotoAsli + ' Tolong cek harga untuk jenis sofa saya.';
+    var a = document.createElement('a');
+    a.className = 'btn wa';
+    a.style.cssText = 'width:100%;text-align:center';
+    a.href = 'https://wa.me/62895410995212?text=' + encodeURIComponent(pesan);
+    a.target = '_blank';
+    a.textContent = '💬 WhatsApp - Pesan Hasil No. ' + no + ' (Foto Terkirim)';
+
+    div.appendChild(img);
+    div.appendChild(p);
+    div.appendChild(a);
+    box.appendChild(div);
+  })(i);
+}
+
+function bukaPopup(no, fotoAsli, fotoContoh, linkFotoAsli){
+  var popup = document.getElementById('popup');
+  var img = document.getElementById('popup-img');
+  img.src = fotoAsli;
+  img.onerror = function(){ this.onerror=null; this.src = fotoContoh; };
+  document.getElementById('popup-text').innerHTML = '<b>Hasil No. ' + no + ' - BAYLINE</b><br>Klik tombol WhatsApp di bawah, link foto ini langsung terkirim ke WA';
+  var pesan = 'Halo BAYLINE, saya mau service sofa seperti Hasil No. ' + no + '. Fotonya di sini ya: ' + linkFotoAsli + ' Tolong cek harga untuk jenis sofa saya.';
+  document.getElementById('popup-wa').href = 'https://wa.me/62895410995212?text=' + encodeURIComponent(pesan);
+  popup.classList.add('show');
+}
+function tutupPopup(){ document.getElementById('popup').classList.remove('show'); }
+document.getElementById('popup').addEventListener('click', function(e){ if(e.target.id==='popup') tutupPopup(); });
+</script>
+
+</body>
+</html>
